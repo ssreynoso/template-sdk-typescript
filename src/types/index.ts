@@ -3,17 +3,17 @@
  */
 
 export interface SDKConfig {
-  apiKey?: string
-  baseURL?: string
-  timeout?: number
+    apiKey?: string
+    baseURL?: string
+    timeout?: number
 }
 
 export interface SDKOptions extends SDKConfig {
-  debug?: boolean
+    debug?: boolean
 }
 
 export interface APIResponse<T = unknown> {
-  success: boolean
-  data?: T
-  error?: string
+    success: boolean
+    data?: T
+    error?: string
 }

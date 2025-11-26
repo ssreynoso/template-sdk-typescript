@@ -1,6 +1,8 @@
 # TypeScript SDK Template
 
-A modern, production-ready template for building TypeScript SDKs/libraries with best practices and modern tooling.
+A modern, production-ready template for building TypeScript SDKs/libraries that consume external APIs. Perfect for creating client libraries that developers will install via npm.
+
+> ⚠️ **Important:** This is a **library template**, not an API server template. Use this to build SDKs/client libraries, not backend servers.
 
 ## Features
 
@@ -12,44 +14,52 @@ A modern, production-ready template for building TypeScript SDKs/libraries with 
 - ✅ **Path Aliases** - `@/*` imports for clean code
 - ✅ **Hot Reload** - tsx for fast development
 - ✅ **HTTP Client** - Axios with typed wrapper included
+- ✅ **Type Safety** - Full TypeScript support with strict mode
 
 ## Getting Started
 
-### Installation
+### 1. Clone or Use This Template
 
 ```bash
-npm install
+# Clone the repository
+git clone <this-repo>
+cd template-sdk-typescript
+
+# Install dependencies (uses pnpm, but npm/yarn work too)
+pnpm install
 ```
 
-### Development
+### 2. Development
 
 ```bash
 # Run examples with hot reload
-npm run dev
+pnpm run dev
 
 # Run tests
-npm test              # All tests
-npm run test:unit     # Unit tests only
-npm run test:integration  # Integration tests only
+pnpm test              # All tests
+pnpm run test:unit     # Unit tests only
+pnpm run test:integration  # Integration tests only
 
 # Type checking
-npm run typecheck
+pnpm run typecheck
 
 # Linting and formatting
-npm run lint
-npm run format
+pnpm run lint
+pnpm run format
+pnpm run format:check
 ```
 
-### Building
+### 3. Building
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 This will generate:
 - `dist/index.mjs` - ESM build
 - `dist/index.cjs` - CommonJS build
-- `dist/index.d.ts` - TypeScript declarations
+- `dist/index.d.mts` - TypeScript declarations (ESM)
+- `dist/index.d.cts` - TypeScript declarations (CJS)
 
 ## Project Structure
 
@@ -84,11 +94,44 @@ See `examples/basic-usage.ts` for more examples.
 
 ## Customization
 
-1. Update `package.json` - name, description, author
-2. Replace `SDKClient` and `exampleMethod` with your actual SDK logic
-3. Update types in `src/types/index.ts`
-4. Add your API methods to `src/client.ts`
-5. Update this README with your SDK documentation
+### Quick Start Customization
+
+1. **Update `package.json`**
+   ```json
+   {
+     "name": "your-sdk-name",
+     "description": "Your SDK description",
+     "author": "Your Name"
+   }
+   ```
+
+2. **Replace the example SDK logic**
+   - Rename `SDKClient` to your SDK name (e.g., `MyAPIClient`)
+   - Update `src/client.ts` with your actual API methods
+   - Define your types in `src/types/index.ts`
+   - Export what you need in `src/index.ts`
+
+3. **Add your API methods**
+   ```typescript
+   // src/client.ts
+   async getUserData(userId: string): Promise<APIResponse<UserData>> {
+     try {
+       const data = await this.http.get<UserData>(`/users/${userId}`)
+       return { success: true, data }
+     } catch (error) {
+       return { success: false, error: 'Failed to fetch user' }
+     }
+   }
+   ```
+
+4. **Update this README** with your SDK's actual documentation
+
+### Configuration Tips
+
+- **Path Aliases**: Use `@/*` imports everywhere (already configured)
+- **Environment Variables**: Add `.env` for sensitive data (see `.env.example`)
+- **Testing**: Write tests in `src/__tests__/` following the existing pattern
+- **Examples**: Add usage examples in `examples/` directory
 
 ## License
 
